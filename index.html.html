@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Денис & Паша</title>
+
+  <style>
+    :root{
+      --text: rgba(255,255,255,.94);
+      --shadow: rgba(0,0,0,.35);
+      --glass: rgba(255,255,255,.10);
+      --glassBorder: rgba(255,255,255,.18);
+    }
+
+    *{ box-sizing:border-box; }
+    html, body{ height:100%; margin:0; }
+
+    body{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+      background:
+        radial-gradient(900px 600px at 15% 20%, rgba(255, 160, 200, .65), transparent 60%),
+        radial-gradient(900px 700px at 85% 30%, rgba(120, 210, 255, .55), transparent 60%),
+        radial-gradient(900px 700px at 55% 90%, rgba(160, 255, 200, .45), transparent 60%),
+        linear-gradient(135deg, #0b1026, #161a3a 45%, #0a1a22);
+      animation: bgMove 18s ease-in-out infinite;
+    }
+
+    @keyframes bgMove{
+      0%,100% { background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%; }
+      50%     { background-position: 8% -6%, -6% 6%, 4% 10%, 0% 0%; }
+    }
+
+    body::before, body::after{
+      content:"";
+      position:absolute;
+      inset:-20%;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.10), transparent 35%),
+        radial-gradient(circle at 70% 60%, rgba(255,255,255,.08), transparent 40%);
+      filter: blur(20px);
+      animation: float 12s ease-in-out infinite;
+      pointer-events:none;
+    }
+    body::after{
+      animation-duration: 16s;
+      mix-blend-mode: overlay;
+      opacity:.85;
+    }
+    @keyframes float{
+      0%,100% { transform: translate3d(0,0,0) scale(1); }
+      50%     { transform: translate3d(3%, -2%, 0) scale(1.03); }
+    }
+
+    .wrap{
+      position:relative;
+      padding: 14px;
+      border-radius: 32px;
+      animation: popIn .9s cubic-bezier(.2,.9,.2,1) both;
+      perspective: 900px; /* для 3D наклона */
+    }
+    @keyframes popIn{
+      from { opacity:0; transform: translateY(14px) scale(.98); filter: blur(6px); }
+      to   { opacity:1; transform: translateY(0) scale(1);   filter: blur(0); }
+    }
+
+    .btn{
+      position:relative;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding: 46px 64px;
+      border-radius: 28px;
+      text-decoration:none;
+      cursor:pointer;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+
+      background: var(--glass);
+      border: 1px solid var(--glassBorder);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow:
+        0 20px 60px rgba(0,0,0,.35),
+        inset 0 1px 0 rgba(255,255,255,.18);
+
+      transform-style: preserve-3d;
+      will-change: transform, box-shadow;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      outline: none;
+      overflow: hidden; /* нужно для ripple */
+    }
+
+    /* переливающееся свечение снаружи */
+    .btn::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      border-radius: 30px;
+      background: conic-gradient(
+        from 180deg,
+        rgba(255,255,255,.0),
+        rgba(120,210,255,.55),
+        rgba(255,160,200,.55),
+        rgba(160,255,200,.45),
+        rgba(255,255,255,.0)
+      );
+      filter: blur(10px);
+      opacity: .45;
+      z-index:-1;
+      animation: spin 6s linear infinite;
+      transition: opacity .18s ease;
+    }
+    @keyframes spin{ to { transform: rotate(360deg); } }
+
+    /* “блик” при наведении */
+    .btn::after{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background: radial-gradient(circle at var(--mx,50%) var(--my,50%),
+        rgba(255,255,255,.28),
+        rgba(255,255,255,.08) 35%,
+        transparent 60%
+      );
+      opacity: 0;
+      transform: translateZ(0);
+      transition: opacity .18s ease;
+      pointer-events:none;
+    }
+
+    .btn:hover{
+      border-color: rgba(255,255,255,.32);
+      box-shadow:
+        0 28px 80px rgba(0,0,0,.40),
+        inset 0 1px 0 rgba(255,255,255,.22);
+    }
+    .btn:hover::after{ opacity: 1; }
+    .btn:hover::before{ opacity: .60; }
+
+    /* при нажатии — пружинка */
+    .btn:active{
+      transform: translateZ(0) scale(.985);
+      transition-duration: .08s;
+    }
+
+    .title{
+      margin:0;
+      font-size: clamp(34px, 6vw, 74px);
+      letter-spacing: .02em;
+      line-height: 1.05;
+      text-align:center;
+      text-shadow: 0 12px 30px var(--shadow);
+      transform: translateZ(30px); /* чуть “вперёд” */
+    }
+
+    .title span{
+      background: linear-gradient(90deg,
+        rgba(255,255,255,.98),
+        rgba(180,240,255,.98),
+        rgba(255,210,240,.98)
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      background-size: 200% 100%;
+      animation: shimmer 2.8s ease-in-out infinite;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,.35));
+    }
+    @keyframes shimmer{
+      0%,100% { background-position: 0% 50%; }
+      50%     { background-position: 100% 50%; }
+    }
+
+    /* ripple-волна */
+    .ripple{
+      position:absolute;
+      border-radius: 999px;
+      transform: translate(-50%,-50%) scale(0);
+      opacity: .65;
+      pointer-events:none;
+      background: radial-gradient(circle, rgba(255,255,255,.9), rgba(255,255,255,.25) 35%, transparent 70%);
+      animation: ripple 650ms ease-out forwards;
+      mix-blend-mode: screen;
+    }
+    @keyframes ripple{
+      to { transform: translate(-50%,-50%) scale(1); opacity: 0; }
+    }
+
+    .hint{
+      position:absolute;
+      left:50%;
+      transform: translateX(-50%);
+      bottom: -14px;
+      font-size: 14px;
+      color: rgba(255,255,255,.75);
+      opacity: 0;
+      transition: opacity .25s ease, transform .25s ease;
+      user-select:none;
+      white-space: nowrap;
+    }
+    .wrap:hover .hint{
+      opacity: 1;
+      transform: translateX(-50%) translateY(8px);
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      *{ animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <a class="btn" id="btn"
+       href="https://t.me/pryanyyy"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Открыть Telegram: @pryanyyy">
+      <h1 class="title"><span>Денис &amp; Паша</span></h1>
+    </a>
+    <div class="hint">Наведи/нажми — будет эффект ✨</div>
+  </div>
+
+  <script>
+    const btn = document.getElementById("btn");
+
+    // 3D наклон и позиция блика от курсора
+    btn.addEventListener("mousemove", (e) => {
+      const r = btn.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+
+      // для блика (CSS переменные)
+      btn.style.setProperty("--mx", (x / r.width) * 100 + "%");
+      btn.style.setProperty("--my", (y / r.height) * 100 + "%");
+
+      // наклон
+      const dx = (x / r.width) - 0.5;   // -0.5..0.5
+      const dy = (y / r.height) - 0.5;  // -0.5..0.5
+      const tiltX = (-dy * 10).toFixed(2);
+      const tiltY = ( dx * 12).toFixed(2);
+
+      btn.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-3px) scale(1.02)`;
+    });
+
+    btn.addEventListener("mouseleave", () => {
+      btn.style.transform = ""; // вернём к CSS состоянию
+    });
+
+    // Ripple при клике
+    btn.addEventListener("click", (e) => {
+      const r = btn.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+
+      const s = Math.max(r.width, r.height) * 1.2; // размер волны
+      const ripple = document.createElement("span");
+      ripple.className = "ripple";
+      ripple.style.width = ripple.style.height = s + "px";
+      ripple.style.left = x + "px";
+      ripple.style.top = y + "px";
+      btn.appendChild(ripple);
+
+      ripple.addEventListener("animationend", () => ripple.remove());
+    });
+  </script>
+</body>
+</html>
